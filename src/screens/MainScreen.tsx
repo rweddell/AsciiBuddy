@@ -8,6 +8,7 @@ import { computeGaze } from '../character/gaze';
 import { StatBar } from '../components/StatBar';
 import { FoodPicker } from '../components/FoodPicker';
 import { Toggle } from '../components/Toggle';
+import { SpeechBubble } from '../components/SpeechBubble';
 import { MONO, colors } from '../theme';
 
 export function MainScreen() {
@@ -17,6 +18,7 @@ export function MainScreen() {
   const energy = useBuddyStore((s) => s.energy);
   const age = useBuddyStore((s) => s.age);
   const currentAnimation = useBuddyStore((s) => s.currentAnimation);
+  const speech = useBuddyStore((s) => s.speech);
   const feed = useBuddyStore((s) => s.feed);
   const pet = useBuddyStore((s) => s.pet);
   const resetBuddy = useBuddyStore((s) => s.reset);
@@ -80,6 +82,8 @@ export function MainScreen() {
         <StatBar label="MOOD" value={mood} />
         <StatBar label="REST" value={energy} />
       </View>
+
+      <SpeechBubble text={speech} />
 
       <Pressable style={styles.sceneBox} onPress={pet}>
         <Text style={[styles.scene, { color: sceneColor }]}>{scene}</Text>

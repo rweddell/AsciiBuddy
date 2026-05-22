@@ -15,7 +15,12 @@ export function useTickEngine() {
       useWorldStore.getState().setFrame(frame);
       if (frame % FRAMES_PER_TICK === 0) {
         useWorldStore.getState().advance();
-        useBuddyStore.getState().tick();
+        const world = useWorldStore.getState();
+        useBuddyStore.getState().tick({
+          weather: world.weather,
+          timeOfDay: world.timeOfDay,
+          events: world.activeEvents,
+        });
       }
     }, FRAME_INTERVAL_MS);
     return () => clearInterval(id);
